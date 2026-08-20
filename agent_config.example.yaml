@@ -1,0 +1,36 @@
+# Optional configuration for Agent in a Box
+# Copy this file to agent_config.yaml and customise.
+#
+# This file is validated against a Pydantic schema on load.
+# Unknown top-level keys are rejected. All fields are optional.
+
+# Human-friendly name for this environment
+environment_name: "lab"          # e.g. production, staging, customer-acme, home-lab
+
+# ITSM / Ticketing system
+itsm:
+  name: "ServiceNow"              # or "Jira Service Management", "Freshservice", "Halo", etc.
+  capabilities:
+    - create
+    - update
+    - search
+    - close
+    - attach
+  notes: "Connected via API – credentials managed outside the agent"
+
+# Extra knowledge sources you want the agent to know about
+knowledge_sources:
+  - "Internal Confluence – Telecom Runbooks"
+  - "Horizon Cloud documentation portal"
+
+# Tools that exist but may not be on PATH (or remote)
+known_iac_tools:
+  # - terraform
+  # - pulumi
+
+known_policy_engines:
+  # - checkov
+  # - opa
+
+# Override the recommended operating mode if desired
+# recommended_operating_mode: "plan-only for IaC + full support with confirmation"
